@@ -1,0 +1,77 @@
+:root {
+  --fundo: #f4f5f7;
+  --superficie: #ffffff;
+  --texto: #1f2933;
+  --texto-suave: #5f6c7b;
+  --borda: #d5dae1;
+  --primaria: #2b4a6f;
+  --primaria-hover: #213a57;
+  --erro: #b42318;
+  --raio: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+h1 { font-size: 1.4rem; margin: 0 0 .5rem; }
+
+.centro { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+
+.cartao {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+}
+.conteudo .cartao { max-width: none; }
+.sub { color: var(--texto-suave); margin: 0 0 1rem; }
+
+label { display: block; font-size: .875rem; font-weight: 600; margin: 1rem 0 .25rem; }
+
+input {
+  width: 100%;
+  padding: .6rem .75rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  font: inherit;
+  background: var(--superficie);
+  color: var(--texto);
+}
+input:focus-visible, button:focus-visible { outline: 2px solid var(--primaria); outline-offset: 2px; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: var(--raio);
+  padding: .6rem 1rem;
+  background: var(--primaria);
+  color: #fff;
+  margin-top: 1.25rem;
+  width: 100%;
+}
+button:hover:not(:disabled) { background: var(--primaria-hover); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+button.secundario, .topo button {
+  background: transparent; color: var(--primaria); border: 1px solid var(--borda); width: auto; margin: 0; padding: .35rem .75rem;
+}
+button.link { background: none; color: var(--primaria); text-decoration: underline; margin-top: .5rem; }
+
+.erro { color: var(--erro); font-size: .875rem; margin: .75rem 0 0; }
+
+.topo {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--superficie); border-bottom: 1px solid var(--borda); padding: .75rem 1.5rem;
+}
+.topo .espaco { flex: 1; }
+.topo .quem { color: var(--texto-suave); font-size: .9rem; }
+.conteudo { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }

@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id              Int       @id @default(autoincrement())
+  rf              String    @unique
+  // Deve ser IGUAL ao nome que aparece no e-CGU (a comparação ignora acento e maiúscula)
+  nome            String
+  // equipe | diretor | auditor_geral | admin
+  funcao          String    @default("equipe")
+  // Só usada quando funcao = diretor. Mesmo texto de "unidadeResponsavel" do e-CGU
+  unidade         String?
+  ativo           Boolean   @default(true)
+  senhaHash       String
+  deveTrocarSenha Boolean   @default(true)
+  ultimoLogin     DateTime?
+  criadoEm        DateTime  @default(now())
+  atualizadoEm    DateTime  @updatedAt
+
+  @@map("usuarios")
+}

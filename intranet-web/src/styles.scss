@@ -75,3 +75,54 @@ button.link { background: none; color: var(--primaria); text-decoration: underli
 .topo .espaco { flex: 1; }
 .topo .quem { color: var(--texto-suave); font-size: .9rem; }
 .conteudo { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+
+/* ---- Formulários em grade, tabelas e etiquetas ---- */
+h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+small { display: block; color: var(--texto-suave); font-size: .8rem; margin-top: .25rem; }
+
+select {
+  width: 100%; padding: .6rem .75rem; border: 1px solid var(--borda); border-radius: var(--raio);
+  font: inherit; background: var(--superficie); color: var(--texto);
+}
+select:focus-visible { outline: 2px solid var(--primaria); outline-offset: 2px; }
+
+input[type='checkbox'] { width: auto; }
+label.inline { display: flex; align-items: center; gap: .5rem; font-weight: 400; margin: 0; }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 1rem; }
+.grade label { margin-top: .75rem; }
+.alinha-fim { display: flex; align-items: flex-end; padding-bottom: .5rem; }
+.acoes button { width: auto; }
+.cartao + .cartao { margin-top: 1rem; }
+
+.aviso { background: #eaf3ec; border: 1px solid #b7d8bf; border-radius: var(--raio); padding: .6rem .75rem; margin: .75rem 0 0; font-size: .9rem; }
+.aviso .senha { font-family: ui-monospace, Consolas, monospace; font-size: 1rem; margin-left: .25rem; user-select: all; }
+
+.rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--borda); vertical-align: middle; }
+th { color: var(--texto-suave); font-weight: 600; white-space: nowrap; }
+tr.inativo td { color: var(--texto-suave); }
+td button { white-space: nowrap; }
+
+.etiqueta { display: inline-block; font-size: .75rem; padding: .1rem .5rem; border-radius: 999px; background: #e3efe6; color: #1d5c2f; margin-right: .25rem; }
+.etiqueta.off { background: #eceef1; color: var(--texto-suave); }
+.etiqueta.pend { background: #fff3d6; color: #7a5300; }
+
+.menu { display: flex; gap: .25rem; margin-left: 1rem; }
+.menu a { color: var(--texto-suave); text-decoration: none; padding: .25rem .6rem; border-radius: var(--raio); }
+.menu a:hover { background: var(--fundo); }
+.menu a.ativo { color: var(--primaria); font-weight: 600; background: var(--fundo); }
+
+td button + button { margin-left: .35rem; }
+.acoes button.secundario { margin-left: .5rem; }
+tr.editando td { background: #f3f6fa; }
+
+.filtro { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin: .5rem 0 1rem; }
+.filtro label { margin: 0; }
+.filtro select { width: auto; min-width: 9rem; }
+.filtro .sub { margin: 0; }
+
+.painel { border: 1px solid var(--borda); border-radius: var(--raio); background: #f8f9fb; padding: 1rem; margin-bottom: 1rem; }
+.painel h3 { margin: 0 0 .25rem; font-size: 1rem; }
+.painel .sub { margin: 0 0 .5rem; }

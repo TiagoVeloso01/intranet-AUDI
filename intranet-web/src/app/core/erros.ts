@@ -13,6 +13,7 @@ export function mensagemDeErro(e: unknown): string {
 
 export const ROTULO_FUNCAO: Record<string, string> = {
   equipe: 'Equipe',
+  supervisor: 'Supervisor',
   diretor: 'Diretor',
   auditor_geral: 'Auditor(a) geral',
   admin: 'Administrador(a)',

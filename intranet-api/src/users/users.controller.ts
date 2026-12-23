@@ -1,6 +1,6 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseIntPipe, Patch, Post, Req } from '@nestjs/common';
 import { Roles } from '../auth/decorators';
-import { AtualizarUsuarioDto, CriarUsuarioDto } from './users.dto';
+import { AtualizarUsuarioDto, CriarUsuarioDto, RedefinirSenhaDto } from './users.dto';
 import { UsersService } from './users.service';
 
 @Roles('admin')
@@ -12,10 +12,12 @@ export class UsersController {
   @Post() criar(@Body() dto: CriarUsuarioDto) { return this.users.criar(dto); }
 
   @Patch(':id')
-  atualizar(@Param('id', ParseIntPipe) id: number, @Body() dto: AtualizarUsuarioDto) {
-    return this.users.atualizar(id, dto);
+  atualizar(@Req() req: any, @Param('id', ParseIntPipe) id: number, @Body() dto: AtualizarUsuarioDto) {
+    return this.users.atualizar(id, dto, req.user.id);
   }
 
   @Post(':id/redefinir-senha')
-  redefinir(@Param('id', ParseIntPipe) id: number) { return this.users.redefinirSenha(id); }
+  redefinir(@Req() req: any, @Param('id', ParseIntPipe) id: number, @Body() dto: RedefinirSenhaDto) {
+    return this.users.redefinirSenha(id, dto.senhaProvisoria, req.user.id);
+  }
 }

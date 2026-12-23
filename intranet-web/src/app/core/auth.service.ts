@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { tap } from 'rxjs';
 import { API_URL } from './config';
 
-export type Funcao = 'equipe' | 'diretor' | 'auditor_geral' | 'admin';
+export type Funcao = 'equipe' | 'supervisor' | 'diretor' | 'auditor_geral' | 'admin';
 
 export interface Usuario {
   id: number;

@@ -3,10 +3,11 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 import { mensagemDeErro } from '../../core/erros';
+import { SomenteNumerosDirective } from '../../core/so-numeros.directive';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, SomenteNumerosDirective],
   template: `
     <main class="centro">
       <form class="cartao" [formGroup]="form" (ngSubmit)="entrar()">
@@ -14,7 +15,7 @@ import { mensagemDeErro } from '../../core/erros';
         <p class="sub">Entre com o seu RF e a sua senha.</p>
 
         <label for="rf">RF</label>
-        <input id="rf" formControlName="rf" autocomplete="username" inputmode="numeric" />
+        <input id="rf" formControlName="rf" soNumeros maxlength="7" autocomplete="username" inputmode="numeric" />
 
         <label for="senha">Senha</label>
         <input id="senha" type="password" formControlName="senha" autocomplete="current-password" />
@@ -38,7 +39,7 @@ export class LoginComponent {
   erro = signal('');
 
   form = inject(FormBuilder).nonNullable.group({
-    rf: ['', Validators.required],
+    rf: ['', [Validators.required, Validators.pattern(/^\d{7}$/)]],
     senha: ['', Validators.required],
   });
 

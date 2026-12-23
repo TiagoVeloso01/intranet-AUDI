@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
-import { authGuard, logadoGuard, visitanteGuard } from './core/auth.guard';
+import { adminGuard, authGuard, logadoGuard, visitanteGuard } from './core/auth.guard';
 import { ShellComponent } from './layout/shell.component';
 import { HomeComponent } from './pages/home/home.component';
+import { UsuariosComponent } from './pages/admin/usuarios/usuarios.component';
 import { LoginComponent } from './pages/login/login.component';
 import { TrocarSenhaComponent } from './pages/trocar-senha/trocar-senha.component';
 
@@ -12,7 +13,10 @@ export const routes: Routes = [
     path: '',
     component: ShellComponent,
     canActivate: [authGuard],
-    children: [{ path: '', component: HomeComponent }],
+    children: [
+      { path: '', component: HomeComponent },
+      { path: 'admin/usuarios', component: UsuariosComponent, canActivate: [adminGuard] },
+    ],
   },
   { path: '**', redirectTo: '' },
 ];

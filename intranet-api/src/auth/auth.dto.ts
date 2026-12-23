@@ -1,7 +1,9 @@
-import { IsString, MinLength } from 'class-validator';
+import { IsString, Matches, MinLength } from 'class-validator';
 
 export class LoginDto {
-  @IsString() rf!: string;
+  @IsString()
+  @Matches(/^\d{7}$/, { message: 'O RF deve ter exatamente 7 números' })
+  rf!: string;
   @IsString() senha!: string;
 }
 

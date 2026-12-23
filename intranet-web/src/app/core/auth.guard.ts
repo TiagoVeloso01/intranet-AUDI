@@ -22,3 +22,9 @@ export const visitanteGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   return auth.logado() ? inject(Router).createUrlTree(['/']) : true;
 };
+
+/** Telas de administração. (A segurança de verdade está no backend; isto só evita telas que dariam erro.) */
+export const adminGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  return auth.usuario()?.funcao === 'admin' ? true : inject(Router).createUrlTree(['/']);
+};

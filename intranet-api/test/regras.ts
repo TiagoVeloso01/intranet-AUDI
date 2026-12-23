@@ -30,6 +30,10 @@ assert.equal(v.auditoria(u('D', 'diretor'), aud).visivel, false);
 const soEnvolvidas = { id: 2, unidadeResponsavel: null, unidadesEnvolvidas: ['DIVISAO DE AUDITORIA DE EXEMPLO'] };
 assert.equal(v.auditoria(u('D', 'diretor', 'Divisão de Auditoria de Exemplo'), soEnvolvidas).visivel, true);
 assert.equal(v.auditoria(u('D', 'diretor', 'DIVISAO DE OUTRA AREA'), soEnvolvidas).visivel, false);
+// Supervisor (perfil): vê a auditoria em que é supervisor, mesmo de outra divisão
+const sup = { rf: '5', nome: 'Maria Supervisora Teste', funcao: 'supervisor', unidade: 'DIVISAO DE OUTRA AREA' };
+assert.deepEqual(v.auditoria(sup, aud), { visivel: true, papeis: ['supervisor'] });
+assert.equal(v.auditoria({ ...sup, nome: 'Fulano de Tal' }, aud).visivel, false);
 // Geral e admin veem tudo
 assert.equal(v.auditoria(u('X', 'auditor_geral'), aud).visivel, true);
 assert.equal(v.auditoria(u('X', 'admin'), aud).visivel, true);

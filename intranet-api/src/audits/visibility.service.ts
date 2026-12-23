@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { norm, toNomes } from '../common/normalize';
 
-export type Funcao = 'equipe' | 'diretor' | 'auditor_geral' | 'admin';
+export type Funcao = 'equipe' | 'supervisor' | 'diretor' | 'auditor_geral' | 'admin';
 export type Papel = 'equipe' | 'supervisor';
 
 export interface UsuarioCtx {
@@ -43,6 +43,7 @@ export class VisibilityService {
     return norm(a.unidadeResponsavel) === minha || toNomes(a.unidadesEnvolvidas).includes(minha);
   }
 
+  /** Equipe e supervisor: veem as auditorias em que o nome aparece (supervisores ou equipe), de qualquer divisão. */
   /** Regra de visibilidade da auditoria. "papeis" só informa o vínculo direto (para mostrar na tela). */
   auditoria(user: UsuarioCtx, auditoria: AuditoriaEcgu): { visivel: boolean; papeis: Papel[] } {
     const papeis = this.papeis(user, auditoria);
